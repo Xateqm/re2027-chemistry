@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05141f">
+  <meta name="description" content="苯环造物局：从一道高考真题的九种同分异构体出发，亲手拼出一至五取代苯环的全部218种构造。">
+  <title>苯环造物局 · RE:2027 化学</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071825'/%3E%3Cpath d='M32 10 50 21v22L32 54 14 43V21z' fill='none' stroke='%235ce0d0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ffcd72'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="audio-off" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="audio-on" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="苯环造物局，回到首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 56 56"><path d="M28 5.5 47.7 16.8v22.4L28 50.5 8.3 39.2V16.8Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m28 13.4 13.1 7.5v15L28 43.4l-13.1-7.5v-15Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><circle cx="28" cy="28" r="5.4" fill="currentColor"/><path d="M28 5.5v5M47.7 16.8l-4.3 2.5M47.7 39.2l-4.3-2.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-copy"><strong>苯环造物局</strong><small>RE:2027 <span>/</span> CHEMISTRY</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="sound" class="icon-btn" type="button" title="关闭音效" aria-label="关闭音效" aria-pressed="true" data-audio-icon-on="#audio-on" data-audio-icon-off="#audio-off"><svg aria-hidden="true"><use href="#audio-on"/></svg></button>
+      <button id="helpBtn" class="icon-btn" type="button" aria-label="打开玩法说明与计数小抄" title="玩法说明与计数小抄">?</button>
+    </div>
+  </header>
+
+  <nav class="journey" aria-label="关卡切换">
+    <button class="journey-tab is-active" data-view="exam" type="button" aria-current="page"><span class="tab-index">01</span><span class="tab-label">真题关</span><span class="tab-state" aria-hidden="true"></span></button>
+    <button class="journey-tab is-locked" data-view="explore" type="button" aria-disabled="true"><span class="tab-index">02</span><span class="tab-label">自由探索</span><span class="tab-state" aria-hidden="true"></span></button>
+    <button class="journey-tab is-locked" data-view="certificate" type="button" aria-disabled="true"><span class="tab-index">03</span><span class="tab-label">荣誉奖状</span><span class="tab-state" aria-hidden="true"></span></button>
+  </nav>
+
+  <main class="shell">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="local-progress">
+      <span>进度只保存在这台设备的浏览器里，不会上传。</span>
+      <button id="resetProgressBtn" class="text-link" type="button">重置本机进度</button>
+    </div>
+
+    <!-- ══════════════ 01 真题关 ══════════════ -->
+    <section id="examView" class="view exam-view" data-view-panel="exam">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>2023 · 新课标卷 · 有机化学基础</p>
+          <h1>第一关：把藏在苯环里的「它」找全。</h1>
+          <p class="lede">先别翻答案。你手里的原料只有 <b class="text-aqua">B（C<sub>10</sub>H<sub>14</sub>O）</b>；在实验台里摆一摆，看看哪些结构真的算数。</p>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <section class="panel lab-panel exam-lab" aria-labelledby="examLabTitle">
+          <div class="panel-top">
+            <div><p class="eyebrow">EXPERIMENT BENCH 01</p><h2 id="examLabTitle">苯环搭建台</h2></div>
+            <div class="counter-pill" title="已经登记进图鉴的结构数"><span>已找到</span><strong id="examFoundCount">0</strong><span>种</span></div>
+          </div>
+
+          <div class="reagent-block">
+            <div class="block-label"><span class="step-dot">1</span>选一条含氧侧链<span class="block-hint">点一下切换</span></div>
+            <div class="sidechain-grid" role="radiogroup" aria-label="选择含氧侧链">
+              <button class="sidechain-card is-selected" data-sidechain="OH" type="button" role="radio" aria-checked="true">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="sidechain-kind">羟基型 <small>O 连 H</small></span>
+                <code>–CH(OH)CH<sub>3</sub></code>
+                <small class="sidechain-count">侧链自带 <b>1</b> 个 CH<sub>3</sub></small>
+              </button>
+              <button class="sidechain-card" data-sidechain="OMe" type="button" role="radio" aria-checked="false">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span class="sidechain-kind">醚型 <small>O 夹在两个 C 之间</small></span>
+                <code>–CH(OCH<sub>3</sub>)CH<sub>3</sub></code>
+                <small class="sidechain-count">侧链自带 <b>2</b> 个 CH<sub>3</sub></small>
+              </button>
+            </div>
+          </div>
+
+          <div class="reagent-block">
+            <div class="block-label"><span class="step-dot">2</span>点苯环顶点，放或撤一个环甲基<span class="block-hint">侧链固定在上顶点</span></div>
+            <div class="ring-shell">
+              <div id="examRing" class="ring-stage" role="group" aria-label="真题苯环搭建区"></div>
+            </div>
+          </div>
+
+          <div class="live-strip" aria-live="polite">
+            <span class="live-item">分子式 <strong id="examFormula">C<sub>8</sub>H<sub>10</sub>O</strong></span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-item">甲基总数 <strong id="examMethylCount">1</strong><span class="den">/ 3</span></span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-item live-check" id="examLiveCheck">手性碳：有</span>
+          </div>
+
+          <div class="action-row exam-actions">
+            <button id="examUndo" class="btn ghost small" type="button">↶ 撤销一步</button>
+            <button id="examReset" class="btn ghost small" type="button">清空本张</button>
+            <button id="examSubmit" class="btn primary exam-submit" type="button">交卷检验 <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="examFeedback" class="feedback" data-tone="neutral" role="status" aria-live="polite">先选侧链，再点环上顶点摆出你的第一个结构。点「交卷检验」才算登记。</div>
+        </section>
+
+        <aside class="side-stack" aria-label="真题与结构图鉴">
+          <section class="panel paper-panel" aria-labelledby="paperTitle">
+            <div class="paper-header"><span class="paper-tag">真题卷</span><span id="paperTitle">2023 · 新课标卷 · 有机化学基础</span></div>
+            <div class="paper-body">
+              <p class="paper-given">已知 B 的分子式为 <b>C<sub>10</sub>H<sub>14</sub>O</b>。</p>
+              <p>在 B 的同分异构体中，同时满足下列条件的共有 <span id="blankCount" class="blank" aria-label="第一空">?</span> 种<span class="paper-small">（不考虑立体异构）</span>：</p>
+              <div class="conditions"><span>① 含有手性碳</span><span>② 含有三个甲基</span><span>③ 含有苯环</span></div>
+              <p>其中，核磁共振氢谱显示为 <b>6 组峰</b>，且峰面积比为 <b>3∶3∶3∶2∶2∶1</b> 的同分异构体的结构简式为 <span id="blankNmr" class="blank blank-wide" aria-label="第二空">?</span>。</p>
+            </div>
+            <div class="guess-box">
+              <div class="guess-line"><span>动笔前，先估个总数？</span><div id="guessRow" class="guess-row" role="group" aria-label="预测第一空答案"></div></div>
+              <p id="guessNote" class="guess-note">先猜再证。选错了也不立刻揭晓，等第一空收齐再对账。</p>
+            </div>
+            <div id="examPaperResult" class="paper-result" hidden></div>
+          </section>
+
+          <section class="panel collection-panel" aria-labelledby="collectionTitle">
+            <div class="panel-top compact">
+              <div><p class="eyebrow">YOUR COLLECTION</p><h2 id="collectionTitle">已入册结构</h2></div>
+              <span id="examCollectionHint" class="soft-hint">旋转或镜像后能重合，只算同一种。</span>
+            </div>
+            <div id="examCollection" class="structure-grid"></div>
+          </section>
+
+          <section id="nmrPanel" class="panel nmr-panel" aria-labelledby="nmrTitle" hidden>
+            <div class="nmr-heading">
+              <div><p class="eyebrow">第二空 · NMR 指纹</p><h2 id="nmrTitle">六组峰，怎么读？</h2></div>
+              <span class="nmr-target">6 组峰 · 3∶3∶3∶2∶2∶1</span>
+            </div>
+            <div id="nmrContent"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════ 02 自由探索 ══════════════ -->
+    <section id="exploreView" class="view explore-view" data-view-panel="explore" hidden>
+      <div class="section-heading explore-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>自由探索 · 苯环图鉴</p>
+          <h1>从「只有一个 A」到<span class="nowrap">「五个全不同」</span>。</h1>
+          <p class="lede">A、B、C… 只表示<b class="text-aqua">彼此不同的取代基</b>，未占的顶点是 H。选一族组成，亲手摆出一种新的连接方式；转一转、翻一翻就能重合的，不另算。</p>
+        </div>
+        <div class="overall-progress" aria-label="总收集进度">
+          <div class="overall-num"><strong id="exploreTotalFound">9</strong><span>/ 218</span></div>
+          <div class="progress-track"><i id="exploreTotalBar"></i></div>
+          <small id="exploreFamiliesCount">已收齐 0 / 18 族</small>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <section class="panel lab-panel explore-lab" aria-labelledby="exploreLabTitle">
+          <div class="panel-top">
+            <div><p class="eyebrow">EXPERIMENT BENCH 02</p><h2 id="exploreLabTitle">全组合搭建台</h2></div>
+            <div class="counter-pill"><span>本族已入册</span><strong id="exploreFamilyFound">0</strong><span>/</span><span id="exploreFamilyTotal">1</span></div>
+          </div>
+
+          <div class="family-banner">
+            <div class="family-glyph" id="explorePattern" aria-hidden="true">A</div>
+            <div class="family-copy"><span id="exploreFamilyName">一取代 · A</span><strong id="exploreFamilyTitle">1 个 A</strong></div>
+            <button id="exploreNextFamily" class="btn gold-ghost small" type="button" hidden>下一族 →</button>
+          </div>
+
+          <section id="twinPanel" class="twin-panel" aria-labelledby="twinQuestion" hidden>
+            <div class="twin-head">
+              <span id="twinKicker" class="twin-kicker">同型捷径 · 可选</span>
+              <h3 id="twinQuestion"></h3>
+            </div>
+            <p id="twinClue" class="twin-clue"></p>
+            <div id="twinOptions" class="twin-options" role="group" aria-label="选择一个同型的基本族"></div>
+            <p id="twinStatus" class="twin-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <div class="reagent-block">
+            <div class="block-label"><span class="step-dot">1</span>选一支取代基画笔<span class="block-hint">数字是剩余可放数</span></div>
+            <div id="palette" class="palette" role="group" aria-label="取代基画笔"></div>
+          </div>
+
+          <div class="reagent-block">
+            <div class="block-label"><span class="step-dot">2</span>点环上顶点放置；再点同一格可撤下<span class="block-hint">点别的画笔可替换</span></div>
+            <div class="ring-shell">
+              <div id="exploreRing" class="ring-stage" role="group" aria-label="自由探索苯环搭建区"></div>
+            </div>
+          </div>
+
+          <div class="live-strip">
+            <span class="live-item">已放取代基 <strong id="explorePlaced">0</strong><span class="den">/ <span id="exploreK">1</span></span></span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-item live-hint" id="exploreDraftStatus">把这一族的取代基全部放上环，就可以登记。</span>
+          </div>
+
+          <div class="action-row explore-actions">
+            <button id="exploreUndo" class="btn ghost small" type="button">↶ 撤销</button>
+            <button id="exploreClear" class="btn ghost small" type="button">清空本张</button>
+            <button id="exploreHint" class="btn ghost small aqua-text" type="button">给我一点提示</button>
+            <button id="exploreDemo" class="btn ghost small gold-text" type="button">推演助手</button>
+            <button id="exploreSubmit" class="btn primary explore-submit" type="button">登记结构 <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="exploreFeedback" class="feedback" data-tone="neutral" role="status" aria-live="polite">先固定一个参考点，再想其余取代基往哪儿放。</div>
+        </section>
+
+        <aside class="side-stack explore-side" aria-label="本族陈列与全图鉴">
+          <section class="panel gallery-panel" aria-labelledby="galleryTitle">
+            <div class="panel-top compact">
+              <div><p class="eyebrow">CURRENT FAMILY</p><h2 id="galleryTitle">本族陈列室 <span id="galleryBadge" class="pattern-inline">A</span></h2></div>
+              <span id="galleryCount" class="soft-hint">0 / 1</span>
+            </div>
+            <div id="familyGallery" class="rep-grid"></div>
+            <p class="gallery-legend"><span><i class="legend-mark solid"></i>亲手登记</span><span><i class="legend-mark pattern"></i>辨型过关</span><span><i class="legend-mark hollow"></i>推演补全</span><span><i class="legend-mark exam"></i>真题入册</span></p>
+          </section>
+
+          <section class="panel atlas-panel" aria-labelledby="atlasTitle">
+            <div class="panel-top compact">
+              <div><p class="eyebrow">THE WHOLE MAP</p><h2 id="atlasTitle">18 族 · 完整图鉴</h2></div>
+              <span id="atlasSummary" class="soft-hint">还差 209 种</span>
+            </div>
+            <p class="atlas-lede">18 族共用 10 种基本数法；同型回声族可在实验台辨型过关。按取代基个数分层，点任意一族切过去。</p>
+            <div id="atlas" class="atlas"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════ 03 荣誉奖状 ══════════════ -->
+    <section id="certView" class="view cert-view" data-view-panel="certificate" hidden>
+      <div id="certLocked" class="cert-locked panel">
+        <div class="locked-medallion" aria-hidden="true">
+          <svg viewBox="0 0 160 160"><path d="M80 10 138 43.5v73L80 150 22 116.5v-73Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M80 33 118 55v50l-38 22-38-22V55Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><circle cx="80" cy="80" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M80 68v24M68 80h24" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
+        </div>
+        <p class="eyebrow">荣誉奖状 · 尚未点亮</p>
+        <h1 id="certLockedTitle">奖状还在等它的主人。</h1>
+        <p class="locked-copy">把从一取代到五取代的每一种连接方式都收入图鉴——<b>18 类、218 种</b>。一种不漏，也不重复计数，这张证书就会写上你的名字。</p>
+        <div class="locked-progress">
+          <div class="progress-track large"><i id="certLockedBar"></i></div>
+          <div class="locked-stats"><span>已入册 <strong id="certLockedCount">0</strong> / 218</span><span>已收齐 <strong id="certLockedFamilies">0</strong> / 18 族</span></div>
+        </div>
+        <p id="certLockedNext" class="locked-next">下一站：自由探索。</p>
+        <button id="certBackExplore" class="btn primary" type="button">回到图鉴继续收集 →</button>
+      </div>
+
+      <div id="certAward" class="cert-award" hidden>
+        <div class="cert-toolbar">
+          <div><p class="eyebrow">ALL 218 · COLLECTED</p><h1 id="certPageTitle">这一局，一种不多，一种不少。</h1></div>
+          <div class="cert-tools">
+            <label class="name-field"><span>奖状上的名字</span><input id="certNameInput" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="苯环造物师"></label>
+          </div>
+        </div>
+
+        <article id="certificate" class="certificate" aria-label="苯环造物局荣誉证书">
+          <div class="cert-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="cert-watermark" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><path d="M100 12 176 56v88l-76 44-76-44V56Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <header class="cert-head">
+            <p class="cert-org">RE:2027 <span>·</span> 苯环造物局 <span>·</span> 化学分支</p>
+            <div class="cert-medal" aria-hidden="true">
+              <svg viewBox="0 0 140 140"><path d="M70 6 121 35.5v69L70 134 19 104.5v-69Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M70 20 109 42.5v55L70 120 31 97.5v-55Z" fill="rgba(162,108,27,.09)" stroke="currentColor" stroke-width="1"/><path d="m48 72 14 14 31-34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".65"/></svg>
+            </div>
+            <h2 class="cert-main-title">荣 誉 证 书</h2>
+            <p class="cert-subtitle">CERTIFICATE OF BENZENE EXPLORATION</p>
+          </header>
+
+          <div class="cert-honor"><span>授予</span><strong id="certTitle">苯环造物大师</strong></div>
+          <p class="cert-lead">兹证明 <strong id="certName">苯环造物师</strong> 在「苯环造物局」中，能自觉固定骨架、分类穷举、辨认同构等价，完成了从一取代到五取代的全部探索，收齐所有 <strong>218</strong> 种苯环取代构造。</p>
+
+          <div class="cert-count-block">
+            <div class="cert-count-head"><span>取代基数</span><span>不同取代组成的轨道数（按重数分类）</span><span>小计</span></div>
+            <div id="certCounts" class="cert-counts"></div>
+          </div>
+
+          <p id="certModeNote" class="cert-mode-note"></p>
+          <p class="cert-motto">旋转与翻转不另生新种；固定、分类、去重，才有「一种不多，一种不少」。</p>
+
+          <footer class="cert-foot">
+            <div class="cert-date"><small>签发日期</small><strong id="certDate"></strong><small>档案编号 RE:2027 · CHEM · 218</small></div>
+            <div class="cert-seal" aria-label="苯环造物局认证印章"><span class="seal-ring"><b>苯<br>环</b><small>造物局 · 认证</small></span></div>
+            <div class="cert-sign"><small>局长寄语</small><span>先把简单情况数干净，<br>再让复杂问题自己投降。</span></div>
+          </footer>
+        </article>
+
+        <div class="cert-after">
+          <button id="certBackExploreBottom" class="btn ghost" type="button">← 回到自由探索，再看看你的图鉴</button>
+          <span class="cert-hint">进度和名字只保存在这台设备的浏览器里。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>苯环造物局 · RE:2027 化学分支</span>
+    <span class="foot-dot" aria-hidden="true">◆</span>
+    <span>纯静态 · 离线可玩 · 进度只存本机</span>
+    <span id="storageNote" class="storage-note" hidden>此浏览器未能写入本机存储，刷新后进度会清零。</span>
+  </footer>
+
+  <!-- 玩法说明 -->
+  <dialog id="helpDialog" class="modal help-dialog" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <div><p class="eyebrow">FIELD NOTES</p><h2 id="helpTitle">玩法与计数小抄</h2></div>
+      <button class="icon-btn" type="button" data-close="helpDialog" aria-label="关闭玩法说明">×</button>
+    </div>
+    <div class="help-scroll">
+      <section class="help-section">
+        <h3><span>01</span>真题关：先拼，再数，最后认指纹</h3>
+        <p>题目只告诉了你 B 的分子式是 C<sub>10</sub>H<sub>14</sub>O。选一条含氧侧链，再用顶点画布在环上放 CH<sub>3</sub>。左侧的分子式、甲基总数和手性碳提示会跟着变；点「交卷检验」才正式登记。</p>
+        <ul>
+          <li><b>条件不符合时不会含糊：</b>会直接告诉你甲基数或分子式差在哪；能重合的只占一个名额。</li>
+          <li><b>怎么判“同一种”：</b>把六个顶点按顺时针记成一串。整个分子旋转 0～5 格，或沿 6 条对称轴翻转后，如果两串完全一致，就是同一个结构。题目说“不考虑立体异构”，所以对映体也归为同一张图。</li>
+          <li><b>卡住了：</b>先看下方「已入册结构」缺哪一类，再观察颜色落点。实在不想猜，可以打开最后的完整解析（会剧透）。</li>
+        </ul>
+      </section>
+
+      <section class="help-section">
+        <h3><span>02</span>自由探索：A、B、C… 到底是谁？</h3>
+        <p>A、B、C… <b>只是取代基的身份标签</b>，表示它们两两不同；不是某种具体元素。没有放取代基的顶点默认是 H。比如 <b>AAB</b> 表示环上放 2 个彼此相同的 A 和 1 个与它们都不同的 B，其余三个顶点是 H。</p>
+        <ul>
+          <li>先选一支画笔，再点顶点；同一支画笔再点原地可撤下，换一支点已有的取代基可替换。</li>
+          <li>把这一族规定的个数全部放完，才能点「登记结构」。重复的构造会被旋转或镜像“认回原形”，并在本族陈列室里高亮已入册的那一张。</li>
+          <li><b>同型捷径（可选）：</b>后面有些族会再出现“角色个数组合”相同的数法，18 族其实共用 10 种基本型。遇到同型回声族，实验台会出四个基本型，你只要能指出和哪一个同型，整族就计入图鉴。想自己慢慢摆也完全没问题：捷径可以直接跳过，下面照常可以逐张登记；答错也不扣进度。</li>
+          <li><b>推演助手：</b>每族先亲手登记至少 1 张，助手才会接手补全其余轨道；补全项标成“推演”。证书会如实写明亲手搭建、真题归档、辨型过关与推演补全各多少种。</li>
+          <li>九张真题结构并没有消失：它们正是图鉴里 <b>AB（3 种）</b> 与 <b>AAB（6 种）</b> 两族，通关后自动归档。</li>
+        </ul>
+      </section>
+
+      <section class="help-section">
+        <h3><span>03</span>核对表：你的记忆对不对？</h3>
+        <p>固定取代基数 <i>k</i>，只按“重数类型”分组（例如 AAB 表示两个相同、一个不同），再把旋转与镜像等价的摆法并成一条轨道，得到的轨道数如下。合计 <b>218</b> 种，只统计一至五取代：至少保留一个 H 作参照位；六个位置全部占满的六取代层不列入图鉴，也不含完全未取代的苯。</p>
+        <div id="helpCounts" class="help-counts"></div>
+        <h4 class="help-subtitle">把空位 H 也算作一种角色：只有 10 个基本型</h4>
+        <p>一个苯环有 6 个位置。把取代基 A、B、C…和未取代的 H 都当作角色，只看“各种角色各有多少个”，不计名字、不计位置。每个基本型的答案如下（小字是排序后的角色个数，如 AA＝2 个 A＋4 个 H＝4＋2 型）：</p>
+        <div id="helpShapes" class="help-shapes"></div>
+        <p class="memory-note">你记得的 AAB＝6、ABC＝10、AABB＝11、AABC＝16、ABCD＝30、“五个不同取代基”的 60 种，全部正确。“五个不同取代基”对应 k＝5 时 ABCDE 这一行（另有一个位置是 H）。特别注意：答案是 3 的基本型一共有<b>三个</b>——AA（4＋2 型）、AB（4＋1＋1 型）、AAA（3＋3 型），道理各不相同，只是答案碰巧都等于 3。其余 8 族是前面某个基本型的同型回声，可走辨型捷径过关。按要求，本图鉴止于五取代，不含六取代；合计为 <b>218</b> 种。</p>
+      </section>
+
+      <details class="spoiler">
+        <summary>真题完整解析（含两空答案，先自己试过再展开）</summary>
+        <div class="spoiler-body">
+          <p><b>第一空：9 种。</b>B 的分子式 C<sub>10</sub>H<sub>14</sub>O，不饱和度 Ω＝(2×10＋2−14)/2＝4，正好是一个苯环，侧链不含双键或环。</p>
+          <p><b>醇型：</b>侧链必须为 –CH(OH)CH<sub>3</sub>，它自带 1 个甲基，还差 2 个环甲基。固定侧链为 1 号位，从 5 个可用环位里取 2 个放相同甲基，旋转/镜像去重后为 2,3-、2,4-、2,5-、2,6-、3,4-、3,5- 六种。苄位碳连 H、OH、CH<sub>3</sub> 和芳环，必定是手性碳。</p>
+          <p><b>醚型：</b>侧链为 –CH(OCH<sub>3</sub>)CH<sub>3</sub>，它自带 2 个甲基，还差 1 个环甲基。相对侧链只有邻、间、对 3 种；中心碳连 H、OCH<sub>3</sub>、CH<sub>3</sub> 和芳环，也必定手性。合计 6＋3＝<b>9</b>。只数醇羟基就会漏掉醚型的 3 种。</p>
+          <p><b>第二空：</b>3∶3∶3 要求三个甲基化学环境各不相同；2∶2∶1 说明有镜面对称，把两个环甲基留在侧链对位时它们才等价（6H），同时芳环两侧各有一对等价 H（2H＋2H）。另外三组 3H 分别是侧链上的 CH<sub>3</sub>、OCH<sub>3</sub> 和环上的 CH<sub>3</sub>；手性碳上还有 1 个 H。所以结构为 <b>对 CH<sub>3</sub>–C<sub>6</sub>H<sub>4</sub>–CH(OCH<sub>3</sub>)CH<sub>3</sub></b>，即对甲基-1-(1-甲氧基乙基)苯。</p>
+        </div>
+      </details>
+
+      <section class="help-section danger-zone">
+        <h3><span>04</span>实验记录</h3>
+        <p>进度、姓名都只保存在当前浏览器，不上传任何位置。换设备或清除站点数据后，实验记录不会跟着走。</p>
+        <button id="resetAllBtn" class="btn danger small" type="button">重置本机进度</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- 通用确认 -->
+  <dialog id="confirmDialog" class="modal confirm-dialog" aria-labelledby="confirmTitle">
+    <p class="eyebrow">HOLD ON</p>
+    <h2 id="confirmTitle">确定吗？</h2>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button id="confirmCancel" class="btn ghost" type="button">再想想</button>
+      <button id="confirmOk" class="btn danger" type="button">确定</button>
+    </div>
+  </dialog>
+
+  <!-- 九种集齐 -->
+  <dialog id="examDoneDialog" class="modal reward-dialog exam-done-dialog" aria-labelledby="examDoneTitle">
+    <div class="reward-rays" aria-hidden="true"></div>
+    <p class="eyebrow">第一空 · 全数入册</p>
+    <div class="big-nine" aria-hidden="true">9</div>
+    <h2 id="examDoneTitle">九把钥匙，一把不少。</h2>
+    <p id="examDoneSummary" class="reward-summary"></p>
+    <p class="reward-sub">旋转、镜像都不给新名额。现在，第二轮筛选才开始：哪一把能对上核磁氢谱的指纹？</p>
+    <div class="modal-actions">
+      <button id="examDoneExplore" class="btn ghost" type="button">先去自由探索 →</button>
+      <button id="examDoneNmr" class="btn primary" type="button">挑战第二空</button>
+    </div>
+    <button id="examDoneClose" class="text-link" type="button">先留在真题关看看我的图鉴</button>
+  </dialog>
+
+  <!-- 全图鉴达成 -->
+  <dialog id="rewardDialog" class="modal reward-dialog final-dialog" aria-labelledby="rewardTitle">
+    <div class="reward-rays" aria-hidden="true"></div>
+    <p class="eyebrow">图鉴 · 218 / 218</p>
+    <div class="reward-hex" aria-hidden="true">
+      <svg viewBox="0 0 140 140"><path d="M70 7 122.5 37v66L70 133 17.5 103V37Z" fill="rgba(255,205,114,.1)" stroke="currentColor" stroke-width="3"/><path d="m42 72 18 18 38-42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 id="rewardTitle">一种不多，一种不少。</h2>
+    <p id="rewardSummary" class="reward-summary"></p>
+    <p id="rewardMode" class="reward-sub"></p>
+    <div class="modal-actions">
+      <button id="rewardClaim" class="btn gold" type="button">领取我的奖状 →</button>
+      <button id="rewardLater" class="btn ghost" type="button">稍后再看</button>
+    </div>
+  </dialog>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <script src="engine.js"></script>
+  <script src="./shared/audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
